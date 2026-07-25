@@ -1,0 +1,3 @@
+<li class="nav-item"><a class="nav-link {{ request()->routeIs('student.dashboard') ? 'active' : '' }}" href="{{ route('student.dashboard') }}"><i class="bi bi-collection-play me-2"></i>{{ __('ui.my_courses') }}</a></li>
+<li class="nav-item"><a class="nav-link {{ request()->routeIs('student.certificates') ? 'active' : '' }}" href="{{ route('student.certificates') }}"><i class="bi bi-award me-2"></i>{{ __('ui.my_certificates') }}</a></li>
+<li class="nav-item"><a class="nav-link {{ request()->routeIs('student.profile') ? 'active' : '' }}" href="{{ route('student.profile') }}"><i class="bi bi-person me-2"></i>{{ __('ui.my_profile') }}</a></li>

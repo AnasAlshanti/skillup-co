@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 640" role="img" aria-label="SkillUp Academy">
+  <!-- Sparkles -->
+  <g fill="#DFA92C">
+    <path d="M255 60 l7 22 22 7 -22 7 -7 22 -7-22 -22-7 22-7 z"/>
+    <path d="M205 38 l5 15 15 5 -15 5 -5 15 -5-15 -15-5 15-5 z"/>
+    <path d="M160 68 l4 12 12 4 -12 4 -4 12 -4-12 -12-4 12-4 z"/>
+  </g>
+  <!-- Gold figure (left, smaller) -->
+  <g fill="#DFA92C">
+    <circle cx="150" cy="212" r="30"/>
+    <path d="M196 128 C 168 190, 158 260, 172 340 L 208 328 C 190 262, 196 200, 222 148 C 214 138, 205 132, 196 128 Z"/>
+    <path d="M52 268 C 96 244, 150 238, 205 252 L 196 296 C 148 286, 100 290, 60 306 C 54 294, 52 280, 52 268 Z"/>
+  </g>
+  <!-- Teal figure (right, larger) -->
+  <g fill="#186A60">
+    <circle cx="392" cy="180" r="42"/>
+    <path d="M448 74 C 380 150, 348 260, 362 400 L 412 384 C 396 268, 408 176, 478 104 C 470 92, 460 82, 448 74 Z"/>
+    <path d="M320 262 C 388 232, 462 228, 528 252 L 516 308 C 456 288, 396 290, 344 312 C 332 296, 324 280, 320 262 Z"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="280" y="520" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="86" letter-spacing="2">
+    <tspan fill="#186A60">SKILL</tspan><tspan fill="#DFA92C">UP</tspan>
+  </text>
+  <text x="280" y="590" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="52" letter-spacing="10" fill="#186A60">ACADEMY</text>
+</svg>

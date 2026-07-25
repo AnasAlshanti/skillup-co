@@ -1,0 +1,3 @@
+<li class="nav-item"><a class="nav-link {{ request()->routeIs('instructor.dashboard') ? 'active' : '' }}" href="{{ route('instructor.dashboard') }}"><i class="bi bi-speedometer2 me-2"></i>{{ __('ui.dashboard') }}</a></li>
+<li class="nav-item"><a class="nav-link {{ request()->routeIs('instructor.courses.create') ? 'active' : '' }}" href="{{ route('instructor.courses.create') }}"><i class="bi bi-plus-circle me-2"></i>{{ __('ui.create_course') }}</a></li>
+<li class="nav-item"><a class="nav-link {{ request()->routeIs('instructor.students') ? 'active' : '' }}" href="{{ route('instructor.students') }}"><i class="bi bi-people me-2"></i>{{ __('ui.my_students') }}</a></li>
