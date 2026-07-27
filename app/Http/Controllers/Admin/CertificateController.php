@@ -100,6 +100,8 @@ class CertificateController extends Controller
             'status' => ['required', 'in:valid,revoked'],
         ]);
 
+        $data['show_qr'] = $request->boolean('show_qr');
+
         if ($request->hasFile('file')) {
             $request->validate(['file' => ['file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:10240']]);
             $file = $request->file('file');

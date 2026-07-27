@@ -42,7 +42,11 @@
                             <td>{{ Str::limit($certificate->course_name, 35) }}</td>
                             <td class="small">{{ $certificate->issue_date->format('Y-m-d') }}</td>
                             <td>
-                                @if ($certificate->qr_path)
+                                @if (! $certificate->show_qr)
+                                    <span class="badge bg-secondary-subtle text-body-secondary" title="{{ __('ui.template_id_only') }}">
+                                        <i class="bi bi-hash"></i> ID
+                                    </span>
+                                @elseif ($certificate->qr_path)
                                     <img src="{{ asset($certificate->qr_path) }}" style="width:38px;height:38px" alt="QR">
                                 @else
                                     <form method="POST" action="{{ route('admin.certificates.qr', $certificate) }}" class="d-inline">

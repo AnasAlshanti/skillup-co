@@ -87,6 +87,39 @@
                     </select>
                 </div>
                 <div class="col-12">
+                    <label class="form-label fw-bold"><i class="bi bi-layout-text-window me-1"></i>{{ __('ui.certificate_template') }}</label>
+                    <div class="row g-3">
+                        @php $currentShowQr = old('show_qr', $certificate?->show_qr ?? true); @endphp
+                        <div class="col-md-6">
+                            <input type="radio" class="btn-check" name="show_qr" id="qrOn" value="1" @checked($currentShowQr)>
+                            <label class="btn btn-outline-primary w-100 text-start p-3" for="qrOn">
+                                <i class="bi bi-qr-code fs-4 float-end"></i>
+                                <strong class="d-block">{{ __('ui.template_with_qr') }}</strong>
+                                <span class="small text-body-secondary">{{ __('ui.template_with_qr_hint') }}</span>
+                            </label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="radio" class="btn-check" name="show_qr" id="qrOff" value="0" @checked(! $currentShowQr)>
+                            <label class="btn btn-outline-primary w-100 text-start p-3" for="qrOff">
+                                <i class="bi bi-hash fs-4 float-end"></i>
+                                <strong class="d-block">{{ __('ui.template_id_only') }}</strong>
+                                <span class="small text-body-secondary">{{ __('ui.template_id_only_hint') }}</span>
+                            </label>
+                        </div>
+                    </div>
+                    @if ($certificate)
+                        <div class="mt-2 d-flex gap-2">
+                            <a href="{{ route('certificates.print', [$certificate->certificate_number, 'qr' => 1]) }}" target="_blank" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-eye me-1"></i>{{ __('ui.preview') }}: QR
+                            </a>
+                            <a href="{{ route('certificates.print', [$certificate->certificate_number, 'qr' => 0]) }}" target="_blank" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-eye me-1"></i>{{ __('ui.preview') }}: ID
+                            </a>
+                        </div>
+                    @endif
+                </div>
+
+                <div class="col-12">
                     <label class="form-label fw-bold"><i class="bi bi-file-earmark-arrow-up me-1"></i>{{ __('ui.certificate_file') }}</label>
                     <input type="file" name="file" class="form-control" accept=".jpg,.jpeg,.png,.webp,.pdf">
                     <div class="form-text">{{ __('ui.certificate_file_hint') }}</div>

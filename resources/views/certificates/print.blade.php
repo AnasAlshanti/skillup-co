@@ -17,6 +17,13 @@
     $fmtAr = fn ($d) => $d ? $d->day . ' ' . $monthsAr[$d->month] . ' ' . $d->year : null;
     $fmtEn = fn ($d) => $d ? $d->format('d M Y') : null;
 
+    // Two layouts of the same design: with the QR block, or ID-only.
+    // ?qr=1 / ?qr=0 previews the other variant without changing the record.
+    $showQr = request()->has('qr')
+        ? request()->boolean('qr')
+        : (bool) $certificate->show_qr;
+    $showQr = $showQr && $certificate->qr_path;
+
     $hasPeriod = $certificate->start_date && $certificate->end_date;
     $periodEn = $hasPeriod ? $fmtEn($certificate->start_date) . ' — ' . $fmtEn($certificate->end_date) : $fmtEn($certificate->issue_date);
     $periodAr = $hasPeriod ? 'من ' . $fmtAr($certificate->start_date) . ' إلى ' . $fmtAr($certificate->end_date) : $fmtAr($certificate->issue_date);
@@ -195,10 +202,8 @@
                 <div style="font-size:8px; letter-spacing:0.18em; text-transform:uppercase; color:#8a6d2b; white-space:nowrap;">{{ $ceoTitleEn }}</div>
             </div>
 
-            <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-                <div style="position:relative; width:96px; height:96px; display:flex; align-items:center; justify-content:center;">
-                    <img src="{{ asset('images/cert/stamp.png') }}" alt="SkillUp Co. stamp" style="width:92px; height:69px; display:block; mix-blend-mode:multiply;">
-                </div>
+            <div style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:3px;">
+                <img src="{{ asset('images/cert/stamp.png') }}" alt="SkillUp Co. stamp" style="width:74px; height:61px; object-fit:contain; display:block; mix-blend-mode:multiply;">
                 <div style="font-size:8.5px; letter-spacing:0.18em; text-transform:uppercase; color:#8a6d2b; white-space:nowrap;">Official Stamp · <span dir="rtl" style="font-family:Cairo,sans-serif; letter-spacing:0;">الختم الرسمي</span></div>
             </div>
 
@@ -209,19 +214,38 @@
                 <div style="font-size:8px; letter-spacing:0.18em; text-transform:uppercase; color:#8a6d2b; white-space:nowrap;">Trainer</div>
             </div>
 
-            <div style="display:flex; flex-direction:column; align-items:center; gap:5px; min-width:160px;">
-                <div style="width:78px; height:78px; padding:5px; border:1px solid #dcd3bd; background:#ffffff; display:flex; align-items:center; justify-content:center;">
-                    @if ($certificate->qr_path)
+            @if ($showQr)
+                {{-- Variant A — with QR code --}}
+                <div style="display:flex; flex-direction:column; align-items:center; gap:5px; min-width:160px;">
+                    <div style="width:78px; height:78px; padding:5px; border:1px solid #dcd3bd; background:#ffffff; display:flex; align-items:center; justify-content:center;">
                         <img src="{{ asset($certificate->qr_path) }}" alt="QR" style="width:68px; height:68px; display:block;">
-                    @endif
+                    </div>
+                    <div style="font-size:9px; font-weight:500; color:#0e2a4a;">
+                        Certificate ID · <span dir="rtl" style="font-family:Cairo,sans-serif;">رقم الشهادة</span>: {{ $certificate->certificate_number }}
+                    </div>
+                    <div style="font-size:9px; font-weight:400; color:#5a6b80;">
+                        Issue Date · <span dir="rtl" style="font-family:Cairo,sans-serif;">تاريخ الإصدار</span>: {{ $certificate->issue_date->format('d / m / Y') }}
+                    </div>
                 </div>
-                <div style="font-size:9px; font-weight:500; color:#0e2a4a;">
-                    Certificate ID · <span dir="rtl" style="font-family:Cairo,sans-serif;">رقم الشهادة</span>: {{ $certificate->certificate_number }}
+            @else
+                {{-- Variant B — certificate ID only, no QR --}}
+                <div style="display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; min-width:180px;">
+                    <div style="display:flex; align-items:center; gap:8px; align-self:stretch;">
+                        <div style="flex:1; height:1px; background:linear-gradient(to left, #b08d3e, transparent);"></div>
+                        <div style="width:4px; height:4px; background:#b08d3e; transform:rotate(45deg);"></div>
+                        <div style="flex:1; height:1px; background:linear-gradient(to right, #b08d3e, transparent);"></div>
+                    </div>
+                    <div style="font-size:8px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:#8a6d2b;">
+                        Certificate ID · <span dir="rtl" style="font-family:Cairo,sans-serif; letter-spacing:0; font-weight:700;">رقم الشهادة</span>
+                    </div>
+                    <div style="font-family:'Playfair Display',serif; font-size:14px; font-weight:700; letter-spacing:0.04em; color:#0e2a4a; line-height:1;">
+                        {{ $certificate->certificate_number }}
+                    </div>
+                    <div style="font-size:9px; font-weight:400; color:#5a6b80;">
+                        Issue Date · <span dir="rtl" style="font-family:Cairo,sans-serif;">تاريخ الإصدار</span>: {{ $certificate->issue_date->format('d / m / Y') }}
+                    </div>
                 </div>
-                <div style="font-size:9px; font-weight:400; color:#5a6b80;">
-                    Issue Date · <span dir="rtl" style="font-family:Cairo,sans-serif;">تاريخ الإصدار</span>: {{ $certificate->issue_date->format('d / m / Y') }}
-                </div>
-            </div>
+            @endif
         </div>
     </div>
 </section>

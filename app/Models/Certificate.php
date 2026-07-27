@@ -13,6 +13,7 @@ class Certificate extends Model
         'issue_date' => 'date',
         'start_date' => 'date',
         'end_date' => 'date',
+        'show_qr' => 'boolean',
     ];
 
     public function user()
