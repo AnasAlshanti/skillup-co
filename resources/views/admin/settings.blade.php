@@ -123,16 +123,20 @@
                 <div class="card-body">
                     <div class="row g-3">
                         <div class="col-md-4">
+                            <label class="form-label">{{ __('ui.cert_brand') }}</label>
+                            <input type="text" name="cert_brand" class="form-control" value="{{ $s('cert_brand', 'SkillUp') }}">
+                        </div>
+                        <div class="col-md-4">
                             <label class="form-label">{{ __('ui.cert_company_ar') }}</label>
                             <input type="text" name="cert_company_ar" class="form-control" value="{{ $s('cert_company_ar', 'شركة SKILLUP') }}">
                         </div>
                         <div class="col-md-4">
                             <label class="form-label">{{ __('ui.cert_company_en') }}</label>
-                            <input type="text" name="cert_company_en" class="form-control" dir="ltr" value="{{ $s('cert_company_en', 'SkillUp Co.') }}">
+                            <input type="text" name="cert_company_en" class="form-control" dir="ltr" value="{{ $s('cert_company_en', 'SkillUp Training & Development') }}">
                         </div>
                         <div class="col-md-4">
                             <label class="form-label">{{ __('ui.cert_tagline_en') }}</label>
-                            <input type="text" name="cert_tagline_en" class="form-control" dir="ltr" value="{{ $s('cert_tagline_en', 'SkillUp Co. — Training & Development') }}">
+                            <input type="text" name="cert_tagline_en" class="form-control" dir="ltr" value="{{ $s('cert_tagline_en', 'Training & Skills Development') }}">
                         </div>
                         <div class="col-md-4">
                             <label class="form-label">{{ __('ui.ceo_name') }}</label>

@@ -1,4 +1,4 @@
-# SkillUp Co — Learning Management Platform 🎓
+# SkillUp Training & Development — Learning Management Platform 🎓
 
 منصة أكاديمية تعليمية متكاملة (LMS) — **Laravel 13 + MySQL + Bootstrap 5** — ثنائية اللغة (عربي RTL / English LTR) مع نظام شهادات موثقة برموز QR.
 
@@ -150,5 +150,5 @@ public/
 
 ---
 
-**SkillUp Co** — من الخيمة إلى المهارة… ومن المهارة إلى المستقبل 🚀
+**SkillUp Training & Development** — من الخيمة إلى المهارة… ومن المهارة إلى المستقبل 🚀
 📞 WhatsApp: +970594148171

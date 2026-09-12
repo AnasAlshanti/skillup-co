@@ -21,7 +21,7 @@ class SettingController extends Controller
             'primary_color', 'secondary_color',
             'contact_email', 'contact_phone', 'contact_address_ar', 'contact_address_en',
             'facebook', 'instagram', 'youtube', 'whatsapp', 'telegram', 'linkedin',
-            'cert_company_ar', 'cert_company_en', 'cert_tagline_en',
+            'cert_brand', 'cert_company_ar', 'cert_company_en', 'cert_tagline_en',
             'cert_ceo_name', 'cert_ceo_title_ar', 'cert_ceo_title_en',
         ];
 

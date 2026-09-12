@@ -16,7 +16,11 @@ class StudentController extends Controller
 {
     public function dashboard(Request $request)
     {
-        $enrollments = $request->user()->enrollments()->with('course.category', 'course.lessons')->latest()->get();
+        $enrollments = $request->user()->enrollments()
+            ->withProgress()
+            ->with('course.category')
+            ->latest()
+            ->get();
 
         return view('student.dashboard', [
             'enrollments' => $enrollments,

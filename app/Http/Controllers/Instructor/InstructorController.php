@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Instructor;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Course;
+use App\Models\Enrollment;
 use App\Models\Lesson;
 use App\Models\Quiz;
 use App\Models\QuizQuestion;
@@ -206,9 +207,20 @@ class InstructorController extends Controller
     {
         $profile = $this->instructorProfile($request);
 
-        $courses = $profile->courses()->with(['enrollments.user'])->get();
+        // Paginated across all of the instructor's courses — an instructor with
+        // hundreds of students should not render every row in one page.
+        $enrollments = Enrollment::query()
+            ->whereIn('course_id', $profile->courses()->select('id'))
+            ->withProgress()
+            ->with('user')
+            ->latest()
+            ->paginate(50)
+            ->withQueryString();
 
-        return view('instructor.students', compact('courses'));
+        return view('instructor.students', [
+            'enrollments' => $enrollments,
+            'grouped' => $enrollments->groupBy('course_id'),
+        ]);
     }
 
     // Helpers -----------------------------------------------------------

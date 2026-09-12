@@ -16,7 +16,9 @@ class HomeController extends Controller
     {
         return view('home', [
             'featuredCourses' => Course::published()->where('is_featured', true)
-                ->with(['category', 'instructor'])->latest()->take(6)->get(),
+                ->with(['category', 'instructor'])
+                ->withCount('enrollments')
+                ->latest()->take(6)->get(),
             'categories' => Category::withCount('courses')->get(),
             'instructors' => Instructor::where('is_featured', true)->take(4)->get(),
             'testimonials' => Testimonial::where('is_active', true)->orderBy('sort_order')->take(6)->get(),

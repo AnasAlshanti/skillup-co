@@ -67,6 +67,24 @@ class CertificateController extends Controller
         return redirect()->route('admin.certificates.index')->with('success', __('ui.saved_successfully'));
     }
 
+    public function export(Request $request)
+    {
+        $ids = collect(explode(',', (string) $request->query('ids')))
+            ->map(fn ($id) => (int) trim($id))
+            ->filter()
+            ->take(200);
+
+        abort_if($ids->isEmpty(), 404);
+
+        $certificates = Certificate::whereIn('id', $ids)
+            ->orderBy('student_name')
+            ->get();
+
+        abort_if($certificates->isEmpty(), 404);
+
+        return view('certificates.export', compact('certificates'));
+    }
+
     public function regenerateQr(Certificate $certificate)
     {
         $certificate->update([

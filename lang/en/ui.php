@@ -89,9 +89,12 @@ return [
     'ceo_name' => 'CEO Name',
     'ceo_title_ar' => 'Job Title (Arabic)',
     'ceo_title_en' => 'Job Title (English)',
+    'cert_brand' => 'Short Name above Logo',
     'cert_company_ar' => 'Issuer Name on Certificate (Arabic)',
     'cert_company_en' => 'Issuer Name on Certificate (English)',
     'cert_tagline_en' => 'Tagline under Logo (English)',
+    'select_all' => 'Select all',
+    'export_selected' => 'Export selected',
     'certificate_template' => 'Certificate Template',
     'template_with_qr' => 'With QR code',
     'template_with_qr_hint' => 'Shows the QR code next to the certificate ID — anyone can scan it to verify.',
@@ -273,7 +276,7 @@ return [
     'address' => 'Address',
 
     // Footer
-    'footer_about' => 'SkillUp Co for training & tech development — we create a safe, supportive and motivating environment that helps you discover yourself and develop your abilities step by step.',
+    'footer_about' => 'SkillUp Training & Development — we create a safe, supportive and motivating environment that helps you discover yourself and develop your abilities step by step.',
     'quick_links' => 'Quick Links',
     'rights_reserved' => 'All Rights Reserved',
     'dark_mode' => 'Dark Mode',

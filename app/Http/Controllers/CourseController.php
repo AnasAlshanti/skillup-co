@@ -49,6 +49,8 @@ class CourseController extends Controller
         $related = Course::published()
             ->where('category_id', $course->category_id)
             ->where('id', '!=', $course->id)
+            ->with(['category', 'instructor'])
+            ->withCount('enrollments')
             ->take(3)->get();
 
         return view('courses.show', compact('course', 'isEnrolled', 'related'));

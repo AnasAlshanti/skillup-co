@@ -86,6 +86,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::put('/categories/{category}', [Admin\CategoryController::class, 'update'])->name('categories.update');
     Route::delete('/categories/{category}', [Admin\CategoryController::class, 'destroy'])->name('categories.destroy');
 
+    Route::get('/certificates/export', [Admin\CertificateController::class, 'export'])->name('certificates.export');
     Route::resource('certificates', Admin\CertificateController::class)->except(['show']);
     Route::post('/certificates/{certificate}/qr', [Admin\CertificateController::class, 'regenerateQr'])->name('certificates.qr');
 

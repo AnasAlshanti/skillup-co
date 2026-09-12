@@ -71,6 +71,13 @@ class Course extends Model
 
     public function getAvgRatingAttribute(): float
     {
+        // Reuse already-loaded reviews rather than firing an AVG per course
+        if ($this->relationLoaded('reviews')) {
+            $approved = $this->reviews->where('is_approved', true);
+
+            return $approved->isEmpty() ? 0.0 : round($approved->avg('rating'), 1);
+        }
+
         return round($this->reviews()->where('is_approved', true)->avg('rating') ?? 0, 1);
     }
 

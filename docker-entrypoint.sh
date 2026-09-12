@@ -31,7 +31,7 @@ if [ -z "${APP_KEY}" ]; then
     export APP_KEY="base64:$(head -c 32 /dev/urandom | base64)"
 fi
 
-echo "Booting SkillUp Co  |  db=${DB_HOST}:${DB_PORT}/${DB_DATABASE}  url=${APP_URL:-unset}"
+echo "Booting SkillUp Training & Development  |  db=${DB_HOST}:${DB_PORT}/${DB_DATABASE}  url=${APP_URL:-unset}"
 
 # ---------------------------------------------------------------------------
 # Database

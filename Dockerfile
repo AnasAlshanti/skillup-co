@@ -1,4 +1,4 @@
-# SkillUp Co — production image (works on Railway, Render, Fly.io, any Docker host)
+# SkillUp Training & Development — production image (works on Railway, Render, Fly.io, any Docker host)
 FROM php:8.3-apache
 
 # PHP extensions Laravel + this project need

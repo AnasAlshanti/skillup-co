@@ -9,7 +9,12 @@
 @section('content')
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
     <h3 class="fw-bold mb-0"><i class="bi bi-award me-2 text-primary"></i>{{ __('ui.certificates_management') }}</h3>
-    <a href="{{ route('admin.certificates.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>{{ __('ui.generate_certificate') }}</a>
+    <div class="d-flex gap-2">
+        <button id="btnExport" class="btn btn-outline-primary" disabled>
+            <i class="bi bi-download me-1"></i>{{ __('ui.export_selected') }} (<span id="selCount">0</span>)
+        </button>
+        <a href="{{ route('admin.certificates.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>{{ __('ui.generate_certificate') }}</a>
+    </div>
 </div>
 
 <form method="GET" class="row g-2 mb-3">
@@ -25,7 +30,10 @@
             <table class="table table-hover align-middle mb-0">
                 <thead>
                     <tr>
-                        <th class="ps-3">{{ __('ui.certificate_number') }}</th>
+                        <th class="ps-3" style="width:38px">
+                            <input type="checkbox" class="form-check-input" id="checkAll" title="{{ __('ui.select_all') }}">
+                        </th>
+                        <th>{{ __('ui.certificate_number') }}</th>
                         <th>{{ __('ui.student_name') }}</th>
                         <th>{{ __('ui.course_name') }}</th>
                         <th>{{ __('ui.issue_date') }}</th>
@@ -37,7 +45,10 @@
                 <tbody>
                     @foreach ($certificates as $certificate)
                         <tr>
-                            <td class="ps-3" dir="ltr"><code>{{ $certificate->certificate_number }}</code></td>
+                            <td class="ps-3">
+                                <input type="checkbox" class="form-check-input cert-check" value="{{ $certificate->id }}">
+                            </td>
+                            <td dir="ltr"><code>{{ $certificate->certificate_number }}</code></td>
                             <td class="fw-bold">{{ $certificate->student_name }}</td>
                             <td>{{ Str::limit($certificate->course_name, 35) }}</td>
                             <td class="small">{{ $certificate->issue_date->format('Y-m-d') }}</td>
@@ -82,3 +93,33 @@
 </div>
 <div class="mt-3 d-flex justify-content-center">{{ $certificates->links('pagination::bootstrap-5') }}</div>
 @endsection
+
+@push('scripts')
+<script>
+    const checkAll = document.getElementById('checkAll');
+    const boxes = () => Array.from(document.querySelectorAll('.cert-check'));
+    const btnExport = document.getElementById('btnExport');
+    const selCount = document.getElementById('selCount');
+
+    function refresh() {
+        const selected = boxes().filter(b => b.checked);
+        selCount.textContent = selected.length;
+        btnExport.disabled = selected.length === 0;
+        checkAll.checked = selected.length > 0 && selected.length === boxes().length;
+    }
+
+    checkAll.addEventListener('change', function () {
+        boxes().forEach(b => b.checked = this.checked);
+        refresh();
+    });
+    boxes().forEach(b => b.addEventListener('change', refresh));
+
+    btnExport.addEventListener('click', function () {
+        const ids = boxes().filter(b => b.checked).map(b => b.value);
+        if (!ids.length) return;
+        window.open('{{ route('admin.certificates.export') }}?ids=' + ids.join(','), '_blank');
+    });
+
+    refresh();
+</script>
+@endpush
